@@ -1,0 +1,20 @@
+# 数据与模型产物
+tasks/data/*.jsonl
+!tasks/data/sample.jsonl
+*.pt
+*.bin
+*.safetensors
+outputs/
+runs/
+wandb/
+*.log
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+results/*.png
+!results/experiment_template.md

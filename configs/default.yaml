@@ -1,0 +1,51 @@
+# CodeAgent-R1 默认配置
+
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  max_length: 2048
+
+task:
+  # 任务数据集大小
+  num_train_tasks: 2000
+  num_eval_tasks: 200
+  max_steps: 5            # Agent 每个任务最多调用工具的步数
+
+grpo:
+  output_dir: "outputs/grpo_run"
+  num_generations: 4
+  learning_rate: 1.0e-5
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  num_train_epochs: 2
+  max_prompt_length: 512
+  max_completion_length: 768
+  temperature: 0.9
+  beta: 0.04
+  save_steps: 200
+  logging_steps: 10
+
+sft:
+  # SFT 冷启动(教模型基本工具格式)
+  output_dir: "outputs/sft_cold_start"
+  learning_rate: 2.0e-5
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+
+eval:
+  batch_size: 4
+  max_new_tokens: 768
+
+reward_weights:
+  task_solved: 5.0
+  tool_format: 0.5
+  efficiency: 1.0
+  trajectory_coherent: 0.5
+  answer_present: 0.5
+
+sandbox:
+  timeout: 5              # 代码执行超时(秒)
+  max_output_chars: 500   # 输出截断长度
+
+run:
+  seed: 42
